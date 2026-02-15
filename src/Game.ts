@@ -1,101 +1,160 @@
 import type { Game } from "boardgame.io";
 import { SetupGame } from "./GameSetup";
 import { OnGameEnd, OnTurnEnd } from "./hooks/Hooks";
-import { ActionTileMoveCard, ChooseMarketCard, EndGameScoringActivatedCard, GetPenalty, GetTopDeckCard, PersonalObjectiveActivated, PlaceTopDeckCard, ResetMarket } from "./moves/Moves";
+import {
+  ActionTileMoveCard,
+  AddObjective,
+  ChooseMarketCard,
+  DenyAction,
+  EndGameScoringActivatedCard,
+  GetPenalty,
+  GetTopDeckCard,
+  MinusPenalty,
+  PersonalObjectiveActivated,
+  PlaceTopDeckCard,
+  RepeatBoardCard,
+  RepeatMarketCard,
+  ResetMarket,
+  SwapMarket,
+  SwapObjective,
+  SwapRandomDiscard,
+} from "./moves/Moves";
 import type { MyGameState } from "./types/Types";
 
 export const BoardGame: Game<MyGameState> = {
-    setup: SetupGame,
-    turn: {
-        activePlayers: { currentPlayer: `chooseMarketCard` },
-        stages: {
-            chooseMarketCard: {
-                moves: {
-                    GetTopDeckCard,
-                    ResetMarket,
-                    ChooseMarketCard,
-                },
-            },
-            endGameScoringActivatedCard: {
-                moves: {
-                    EndGameScoringActivatedCard,
-                    GetPenalty,
-                },
-            },
-            personalObjectiveActivated: {
-                moves: {
-                    PersonalObjectiveActivated,
-                    GetPenalty,
-                },
-            },
-            placeTopDeckCard: {
-                moves: {
-                    PlaceTopDeckCard,
-                },
-            },
-            actionTileMoveCard: {
-                moves: {
-                    ActionTileMoveCard,
-                    GetPenalty,
-                },
-            },
-            additionalMove: {
-                moves: {
-                    ActionTileMoveCard,
-                    GetPenalty,
-                },
-            },
-            allDirectionMove: {
-                moves: {
-                    ActionTileMoveCard,
-                    GetPenalty,
-                },
-            },
-            thisDirectionMove: {
-                moves: {
-                    ActionTileMoveCard,
-                    GetPenalty,
-                },
-            },
-            diagDirectionMove: {
-                moves: {
-                    ActionTileMoveCard,
-                    GetPenalty,
-                },
-            },
-            ortagDirectionMove: {
-                moves: {
-                    ActionTileMoveCard,
-                    GetPenalty,
-                },
-            },
-            anyPointMove: {
-                moves: {
-                    ActionTileMoveCard,
-                    GetPenalty,
-                },
-            },
-            swapCardsMove: {
-                moves: {
-                    ActionTileMoveCard,
-                    GetPenalty,
-                },
-            },
-            jumpThroughMove: {
-                moves: {
-                    ActionTileMoveCard,
-                    GetPenalty,
-                },
-            },
+  setup: SetupGame,
+  turn: {
+    activePlayers: { currentPlayer: `chooseMarketCard` },
+    stages: {
+      chooseMarketCard: {
+        moves: {
+          GetTopDeckCard,
+          ResetMarket,
+          ChooseMarketCard,
         },
-        onEnd: OnTurnEnd,
+      },
+      endGameScoringActivatedCard: {
+        moves: {
+          EndGameScoringActivatedCard,
+          DenyAction,
+        },
+      },
+      personalObjectiveActivated: {
+        moves: {
+          PersonalObjectiveActivated,
+          DenyAction,
+        },
+      },
+      placeTopDeckCard: {
+        moves: {
+          PlaceTopDeckCard,
+        },
+      },
+      actionTileMoveCard: {
+        moves: {
+          ActionTileMoveCard,
+          GetPenalty,
+        },
+      },
+      additionalMove: {
+        moves: {
+          ActionTileMoveCard,
+          DenyAction,
+        },
+      },
+      allDirectionMove: {
+        moves: {
+          ActionTileMoveCard,
+          DenyAction,
+        },
+      },
+      thisDirectionMove: {
+        moves: {
+          ActionTileMoveCard,
+          DenyAction,
+        },
+      },
+      diagDirectionMove: {
+        moves: {
+          ActionTileMoveCard,
+          DenyAction,
+        },
+      },
+      ortogDirectionMove: {
+        moves: {
+          ActionTileMoveCard,
+          DenyAction,
+        },
+      },
+      anyPointMove: {
+        moves: {
+          ActionTileMoveCard,
+          DenyAction,
+        },
+      },
+      swapCardsMove: {
+        moves: {
+          ActionTileMoveCard,
+          DenyAction,
+        },
+      },
+      jumpThroughMove: {
+        moves: {
+          ActionTileMoveCard,
+          DenyAction,
+        },
+      },
+      minusPenalty: {
+        moves: {
+          MinusPenalty,
+          DenyAction,
+        },
+      },
+      addObjective: {
+        moves: {
+          AddObjective,
+          DenyAction,
+        },
+      },
+      swapObjective: {
+        moves: {
+          SwapObjective,
+          DenyAction,
+        },
+      },
+      swapMarket: {
+        moves: {
+          SwapMarket,
+          DenyAction,
+        },
+      },
+      repeatBoardCard: {
+        moves: {
+          RepeatBoardCard,
+          DenyAction,
+        },
+      },
+      repeatMarketCard: {
+        moves: {
+          RepeatMarketCard,
+          DenyAction,
+        },
+      },
+      swapRandomDiscard: {
+        moves: {
+          SwapRandomDiscard,
+          DenyAction,
+        },
+      },
     },
-    endIf: ({ ctx }) => ctx.turn === (ctx.numPlayers * 16 + 1),
-    onEnd: OnGameEnd,
-    // ai: {
-    //     enumerate: (G, ctx) => {
-    //         let moves = [];
-    //         return moves;
-    //     },
-    // },
+    onEnd: OnTurnEnd,
+  },
+  endIf: ({ ctx }) => ctx.turn === ctx.numPlayers * 16 + 1,
+  onEnd: OnGameEnd,
+  // ai: {
+  //     enumerate: (G, ctx) => {
+  //         let moves = [];
+  //         return moves;
+  //     },
+  // },
 };

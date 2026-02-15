@@ -1,152 +1,140 @@
 @import "tailwindcss";
 
 table {
-    border: 1px solid #555;
+  @apply border border-gray-500;
 }
 
 .inactive {
-    color: rgb(48, 44, 44);
-    font-weight: bold;
+  @apply text-[rgb(48,44,44)] font-bold;
 }
 
 .top-section-main {
-    display: flex;
+  @apply flex;
 }
 
-.top-section, .player {
-    width: 580px;
-    display: flex;
-    flex-flow: column wrap;
+.top-section,
+.player {
+  @apply w-145 flex flex-col flex-wrap;
 }
 
 .player {
-    margin-top: 20px;
+  @apply mt-5;
 }
 
 .objectives {
-    margin-left: 40px;
+  @apply ml-10;
 }
 
 .score-cell {
-    border: 1px solid green;
-    width: 100px;
-    height: 25px;
-    text-align: center;
+  @apply border border-green-500 w-25 h-6.25 text-center;
 }
 
-.objective-top, .personal-objectives-desc {
-    border: 1px solid grey;
-    width: 100%;
-    height: 25px;
+.objective-top,
+.personal-objectives-desc {
+  @apply border border-gray-400 w-full h-6.25;
 }
 
 .objective-top-main {
-    margin-left: 40px;
+  @apply ml-10;
 }
 
 .scoring {
-    border: 1px solid grey;
-    width: 100px;
-    height: 25px;
+  @apply border border-gray-400 w-25 h-6.25;
 }
 
 .score-number {
-    font-size: 20px;
+  @apply text-[20px];
 }
 
 .market th {
-    width: 100px;
+  @apply w-25;
 }
 
 .market {
-    display: flex;
+  @apply flex;
 }
 
-.market table, .score table {
-    margin-left: 20px;
+.market table,
+.score table {
+  @apply ml-5;
 }
 
-.market-cell, .objective-cell, .market-topDeck-img, .personal-objectives-cell {
-    position: relative;
-    border: 1px solid black;
-    width: 100px;
-    height: 150px;
-    text-align: center;
-    padding: 0;
+.market-cell,
+.objective-cell,
+.market-topDeck-img,
+.personal-objectives-cell {
+  @apply relative border border-black w-25 h-37.5 text-center p-0 leading-tight;
 }
 
-.market-cell img, .cell img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.market-cell img,
+.cell img,
+.market-img,
+.cell-img {
+  @apply w-full h-full object-cover block;
 }
 
-.main-deck {
-    border: 1px solid gray;
-    width: 100px;
-    height: 150px;
-    text-align: center;
+.main-deck,
+.objectives-deck {
+  @apply border border-gray-500 w-25 h-37.5 text-center;
 }
 
 .tables {
-    display: flex;
-    flex-wrap: wrap;
+  @apply flex flex-wrap;
 }
 
 .tables table {
-    margin-left: 20px;
-    margin-right: 20px;
+  @apply mx-5;
 }
 
 .top .thead:first-child {
-    color: white;
-    background-color: black;
+  @apply text-white bg-black;
 }
 
 .thead {
-    border: 1px solid #555;
-    width: 100px;
-    height: 150px;
-    text-align: center;
+  @apply border border-gray-500 w-25 h-37.5 text-center;
 }
 
 .card-ability {
-    height: 20px;
-    width: 80px;
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: clip;
+  @apply h-6 w-20 absolute bottom-3 left-5 whitespace-nowrap overflow-hidden text-ellipsis;
 }
 
 .cell {
-    position: relative;
-    width: 100px;
-    height: 150px;
-    text-align: center;
+  @apply relative w-25 h-37.5 text-center;
 }
 
-.penalty-button {
-    background-color: gray;
-    font-size: 16px;
-    font-weight: bold;
+.penalty-button,
+.topdeck-button,
+.reset-button,
+.minus-penalty-button {
+  @apply bg-gray-600 text-white text-base font-bold px-2 rounded-md transition-all duration-200 hover:bg-gray-700 hover:scale-105 active:scale-95 shadow-md leading-none;
+}
+
+.penalty-button:hover:not(:disabled),
+.topdeck-button:hover:not(:disabled),
+.reset-button:hover:not(:disabled),
+.minus-penalty-button:not(:disabled) {
+  @apply cursor-pointer;
+}
+
+.penalty-button:disabled,
+.topdeck-button:disabled,
+.reset-button:disabled,
+.minus-penalty-button:disabled {
+  @apply opacity-50 cursor-not-allowed bg-gray-400 hover:bg-gray-400 hover:scale-100;
 }
 
 .activated-false {
-    border: 2px solid red;
+  @apply border-2 border-red-500;
 }
 
 .activated-true {
-    border: 2px solid green;
+  @apply border-2 border-green-500;
 }
 
 .success-false {
-    background-color: red;
+  @apply bg-red-500;
 }
 
 .success-true {
-    background-color: green;
+  @apply bg-green-500;
 }
