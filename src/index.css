@@ -75,7 +75,11 @@ table {
 
 .main-deck,
 .objectives-deck {
-  @apply border border-gray-500 w-25 h-37.5 text-center;
+  @apply relative border border-gray-500 w-25 h-37.5 text-center;
+}
+
+.main-deck div {
+  @apply font-normal bottom-4;
 }
 
 .tables {

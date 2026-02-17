@@ -29,7 +29,8 @@ export const CheckIfStartScoringTilesIsDone = ({
     ctx.activePlayers?.[ctx.currentPlayer] === `addObjective` ||
     ctx.activePlayers?.[ctx.currentPlayer] === `swapObjective` ||
     ctx.activePlayers?.[ctx.currentPlayer] === `swapMarket` ||
-    ctx.activePlayers?.[ctx.currentPlayer] === `swapRandomDiscard`
+    ctx.activePlayers?.[ctx.currentPlayer] === `swapRandomDiscard` ||
+    ctx.activePlayers?.[ctx.currentPlayer] === `swapTopDeck`
   ) {
     CheckScoringTilesIsDone({ G, ctx, events } as FnContext<MyGameState>);
   } else {
@@ -74,7 +75,7 @@ export const CheckIsItFirstOrLastTurnActions = (
   if (length !== 0 && length !== 15) {
     events.setStage("actionTileMoveCard");
   } else if (length === 0 || length === 15) {
-    UseCardAbility({ events }, G.cells[Number(playerID)][G.currentCardId]!);
+    UseCardAbility({ events }, G.cells[Number(playerID)][G.currentCardId!]!);
   }
 };
 
@@ -594,28 +595,28 @@ export const CheckObjectivesIsDone = (
               }
             }
             break;
-          case `fourCardsКрасныйColor`:
+          case `fourCardsRedColor`:
             if (
               G.cells[p].filter((cell) => cell?.color === `Красный`).length > 3
             ) {
               objectiveTile.isDone = true;
             }
             break;
-          case `fourCardsЗеленыйColor`:
+          case `fourCardsGreenColor`:
             if (
               G.cells[p].filter((cell) => cell?.color === `Зеленый`).length > 3
             ) {
               objectiveTile.isDone = true;
             }
             break;
-          case `fourCardsСинийColor`:
+          case `fourCardsBlueColor`:
             if (
               G.cells[p].filter((cell) => cell?.color === `Синий`).length > 3
             ) {
               objectiveTile.isDone = true;
             }
             break;
-          case `fourCardsОранжевыйColor`:
+          case `fourCardsOrangeColor`:
             if (
               G.cells[p].filter((cell) => cell?.color === `Оранжевый`).length >
               3
@@ -623,14 +624,14 @@ export const CheckObjectivesIsDone = (
               objectiveTile.isDone = true;
             }
             break;
-          case `fourCardsЖелтыйColor`:
+          case `fourCardsYellowColor`:
             if (
               G.cells[p].filter((cell) => cell?.color === `Желтый`).length > 3
             ) {
               objectiveTile.isDone = true;
             }
             break;
-          case `allFourSybmols`: {
+          case `allFourSymbols`: {
             let symbRes = 0;
             for (let index = 0; index < symbols.length; index++) {
               if (
@@ -645,7 +646,7 @@ export const CheckObjectivesIsDone = (
             }
             break;
           }
-          case `fourCardsOneSybmols`:
+          case `fourCardsOneSymbols`:
             for (let index = 0; index < symbols.length; index++) {
               if (
                 G.cells[p].filter((cell) => cell?.symbol === symbols[index])
@@ -655,21 +656,21 @@ export const CheckObjectivesIsDone = (
               }
             }
             break;
-          case `fourCardsSybmolКвадрат`:
+          case `fourCardsSymbolSquare`:
             if (
               G.cells[p].filter((cell) => cell?.symbol === `Квадрат`).length > 3
             ) {
               objectiveTile.isDone = true;
             }
             break;
-          case `fourCardsSybmolКруг`:
+          case `fourCardsSymbolCircle`:
             if (
               G.cells[p].filter((cell) => cell?.symbol === `Круг`).length > 3
             ) {
               objectiveTile.isDone = true;
             }
             break;
-          case `fourCardsSybmolТреугольник`:
+          case `fourCardsSymbolTriangle`:
             if (
               G.cells[p].filter((cell) => cell?.symbol === `Треугольник`)
                 .length > 3
@@ -677,7 +678,7 @@ export const CheckObjectivesIsDone = (
               objectiveTile.isDone = true;
             }
             break;
-          case `fourCardsSybmolМногоугольник`:
+          case `fourCardsSymbolPolygon`:
             if (
               G.cells[p].filter((cell) => cell?.symbol === `Многоугольник`)
                 .length > 3
@@ -961,6 +962,8 @@ export const CheckObjectivesIsDone = (
 };
 
 export const OnTurnEnd = ({ G, ctx }: FnContext<MyGameState>) => {
+  G.topDeckCard = null;
+  G.currentCardId = null;
   G.actionMoveCard = null;
   G.actionMoveDirection = null;
   G.resetCounter = 1;

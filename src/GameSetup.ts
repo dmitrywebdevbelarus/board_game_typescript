@@ -3,8 +3,9 @@ import { ActionTiles } from "./data/ActionTiles";
 import { ObjectiveTiles } from "./data/ObjectiveTiles";
 import { ScoringTiles } from "./data/ScoringTiles";
 import { Tiles } from "./data/Tiles";
+import type { MyGameState } from "./types/Types";
 
-export const SetupGame: Game[`setup`] = ({ ctx, random }) => {
+export const SetupGame: Game[`setup`] = ({ ctx, random }): MyGameState => {
   const resetCounter = 1;
   const topDeckCounter = 0;
   const discardCards: [] = [];

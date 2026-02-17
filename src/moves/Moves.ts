@@ -4,7 +4,7 @@ import {
   CheckIfStartScoringTilesIsDone,
   CheckIsItFirstOrLastTurnActions,
 } from "../hooks/Hooks";
-import type { cardId, MyGameState, objectiveTile, tile } from "../types/Types";
+import type { cardId, MyGameState, tile } from "../types/Types";
 
 export const SwapRandomDiscard: MoveFn<MyGameState> = (
   { G, ctx, playerID, events, random },
@@ -17,6 +17,9 @@ export const SwapRandomDiscard: MoveFn<MyGameState> = (
   if (G.cells[Number(playerID)][cellId] === null) {
     return INVALID_MOVE;
   }
+  if (G.currentCardId === cellId) {
+    return INVALID_MOVE;
+  }
   if (G.discardCards.length > 0) {
     G.discardCards = random.Shuffle(G.discardCards);
     const card = G.cells[Number(playerID)][cellId];
@@ -26,14 +29,40 @@ export const SwapRandomDiscard: MoveFn<MyGameState> = (
   CheckIfStartScoringTilesIsDone({ G, ctx, events });
 };
 
+export const SwapTopDeck: MoveFn<MyGameState> = (
+  { G, ctx, playerID, events, random },
+  playerId,
+  cellId,
+) => {
+  if (Number(playerID) !== Number(playerId)) {
+    return INVALID_MOVE;
+  }
+  if (G.cells[Number(playerID)][cellId] === null) {
+    return INVALID_MOVE;
+  }
+  if (G.currentCardId === cellId) {
+    return INVALID_MOVE;
+  }
+  const card = G.cells[Number(playerID)][cellId];
+  if (G.tiles.length === 0) {
+    G.tiles.push(...random.Shuffle(G.discardCards));
+    G.discardCards = [];
+  }
+  G.cells[Number(playerID)][cellId] = G.tiles.splice(0, 1, card!)[0];
+  CheckIfStartScoringTilesIsDone({ G, ctx, events });
+};
+
 export const GetTopDeckCard: MoveFn<MyGameState> = (
-  { G, playerID, events, random },
+  { G, ctx, playerID, events, random },
   playerId,
 ) => {
   if (Number(playerID) !== Number(playerId)) {
     return INVALID_MOVE;
   }
-  if (G.topDeckCounter !== 0) {
+  if (
+    ctx.activePlayers?.[ctx.currentPlayer] !== `repeatTopDeckCard` &&
+    G.topDeckCounter !== 0
+  ) {
     return INVALID_MOVE;
   }
   if (G.tiles.length === 0) {
@@ -43,8 +72,23 @@ export const GetTopDeckCard: MoveFn<MyGameState> = (
   } else {
     G.topDeckCard = G.tiles.splice(0, 1)[0];
   }
-  G.topDeckCounter = 1;
-  events.setStage("placeTopDeckCard");
+  if (ctx.activePlayers?.[ctx.currentPlayer] !== `repeatTopDeckCard`) {
+    G.topDeckCounter = 1;
+    events.setStage("placeTopDeckCard");
+  }
+};
+
+export const GetRandomDiscardCard: MoveFn<MyGameState> = (
+  { G, playerID, random },
+  playerId,
+) => {
+  if (Number(playerID) !== Number(playerId)) {
+    return INVALID_MOVE;
+  }
+  if (G.discardCards.length !== 0) {
+    G.discardCards = random.Shuffle(G.discardCards);
+    G.topDeckCard = G.discardCards.splice(0, 1)[0];
+  }
 };
 
 export const PlaceTopDeckCard: MoveFn<MyGameState> = (
@@ -389,7 +433,7 @@ export const GetPenalty: MoveFn<MyGameState> = (
     return INVALID_MOVE;
   }
   G.penalty[Number(playerID)] += 1;
-  UseCardAbility({ events }, G.cells[Number(playerID)][G.currentCardId]!);
+  UseCardAbility({ events }, G.cells[Number(playerID)][G.currentCardId!]!);
 };
 
 export const MinusPenalty: MoveFn<MyGameState> = (
@@ -416,7 +460,7 @@ export const AddObjective: MoveFn<MyGameState> = (
   }
   if (G.allObjectiveTiles.length > 0) {
     G.personalObjectiveTiles[Number(playerID)].push(
-      G.allObjectiveTiles.splice(0, 1)[0] as objectiveTile,
+      G.allObjectiveTiles.splice(0, 1)[0]!,
     );
   }
   CheckIfStartScoringTilesIsDone({ G, ctx, events });
@@ -437,7 +481,7 @@ export const RepeatBoardCard: MoveFn<MyGameState> = (
     return INVALID_MOVE;
   }
   G.actionMoveCard = {
-    card: G.cells[Number(playerID)][cellId] as tile,
+    card: G.cells[Number(playerID)][cellId]!,
     cardId: cellId,
   };
   UseCardAbility({ events }, G.actionMoveCard.card);
@@ -463,6 +507,29 @@ export const RepeatMarketCard: MoveFn<MyGameState> = (
   UseCardAbility({ events }, G.actionMoveCard.card);
 };
 
+export const RepeatTopDeckCard: MoveFn<MyGameState> = (
+  { G, playerID, events },
+  playerId,
+) => {
+  if (Number(playerID) !== Number(playerId)) {
+    return INVALID_MOVE;
+  }
+  G.discardCards.push(G.topDeckCard!);
+  UseCardAbility({ events }, G.topDeckCard!);
+};
+
+export const RepeatRandomDiscardCard: MoveFn<MyGameState> = (
+  { G, playerID, events },
+  playerId,
+) => {
+  if (Number(playerID) !== Number(playerId)) {
+    return INVALID_MOVE;
+  }
+  G.discardCards.push(G.topDeckCard!);
+  UseCardAbility({ events }, G.topDeckCard!);
+  G.topDeckCard = null;
+};
+
 export const SwapMarket: MoveFn<MyGameState> = (
   { G, ctx, playerID, events },
   playerId,
@@ -486,7 +553,7 @@ export const SwapMarket: MoveFn<MyGameState> = (
   }
   const cell = G.cells[Number(playerID)][cellId];
   G.cells[Number(playerID)][cellId] = G.market[marketId];
-  G.market.splice(marketId, 1, cell as tile);
+  G.market.splice(marketId, 1, cell!);
   CheckIfStartScoringTilesIsDone({ G, ctx, events });
 };
 
@@ -506,12 +573,12 @@ export const SwapObjective: MoveFn<MyGameState> = (
   }
   if (G.allObjectiveTiles.length > 0) {
     G.personalObjectiveTiles[Number(playerID)].push(
-      G.allObjectiveTiles.splice(0, 1)[0] as objectiveTile,
+      G.allObjectiveTiles.splice(0, 1)[0]!,
     );
   } else {
     G.discardObjectives = random.Shuffle(G.discardObjectives);
     G.personalObjectiveTiles[Number(playerID)].push(
-      G.discardObjectives.splice(0, 1)[0] as objectiveTile,
+      G.discardObjectives.splice(0, 1)[0]!,
     );
   }
   G.discardObjectives.push(
@@ -588,6 +655,15 @@ export const UseCardAbility = (
       break;
     case `swapRandomDiscard`:
       events.setStage("swapRandomDiscard");
+      break;
+    case `swapTopDeck`:
+      events.setStage("swapTopDeck");
+      break;
+    case `repeatTopDeckCard`:
+      events.setStage("repeatTopDeckCard");
+      break;
+    case `repeatRandomDiscardCard`:
+      events.setStage("repeatRandomDiscardCard");
       break;
     default:
       break;
@@ -670,8 +746,8 @@ export const ActionTileMoveCard: MoveFn<MyGameState> = (
       return INVALID_MOVE;
     }
   }
-  const rowId = Math.floor(G.currentCardId / 4);
-  const columnId = G.currentCardId % 4;
+  const rowId = Math.floor(G.currentCardId! / 4);
+  const columnId = G.currentCardId! % 4;
   let positionLeft = null;
   let positionTop = null;
   let allDirection = false;
@@ -1477,7 +1553,7 @@ export const ActionTileMoveCard: MoveFn<MyGameState> = (
     G.cells[Number(playerID)][userParentCardId] = null;
   }
   if (ctx.activePlayers?.[ctx.currentPlayer] === `actionTileMoveCard`) {
-    UseCardAbility({ events }, G.cells[Number(playerID)][G.currentCardId]!);
+    UseCardAbility({ events }, G.cells[Number(playerID)][G.currentCardId!]!);
   } else {
     CheckIfStartScoringTilesIsDone({ G, ctx, events });
   }

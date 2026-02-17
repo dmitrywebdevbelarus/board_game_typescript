@@ -1,9 +1,9 @@
 /* Цели:
 Личные цели
 Глобальные цели по типам и открывать по 1 каждого типа
-16.? Есть все 4 карты одного символа в одной цифре
-17.? Есть все 4 карты одного символа во всех цифрах
-ряд.столбец.диагональ одного цвета числа символа...
+16.? Есть все 4 > = символа в одной цифре
+17.? Есть все 4 > = символа во всех цифрах
+ряд.столбец.диагональ = цвета числа символа...
 послежовательность строгая-допт очки за плашку
 двухсторонние цели
 */
@@ -14,7 +14,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   // Х ГЛОБАЛЬНЫХ целей + ЛИЧНЫХ целей + БОНУСНЫХ целей
   {
     type: `threeGlobalObjectives`,
-    description: `Выполнены 3 глобальные цели`,
+    description: `3 '☆' '★'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 5,
@@ -22,7 +22,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `allFourTopScoringTiles`,
-    description: `Все 4 личных цели сверху`,
+    description: `4 цели '↑'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 10,
@@ -30,7 +30,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `allFourLeftScoringTiles`,
-    description: `Все 4 личных цели слева`,
+    description: `4 цели '←'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 10,
@@ -38,7 +38,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `topLeftFiveScoringTiles`,
-    description: `Любые 5 личных цели слева и/или справа`,
+    description: `5 целей '←' + '↑'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 10,
@@ -46,7 +46,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `allEightScoringTiles`,
-    description: `Все 8 личных целей`,
+    description: `8 целей ←' + '↑'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 16,
@@ -55,7 +55,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   // 2,3 ряда?
   {
     type: `allFourRawTiles`,
-    description: `Любой ряд из 4 карт`,
+    description: `4 > в любом —`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 7,
@@ -64,7 +64,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   // 2,3 колонки?
   {
     type: `allFourColTiles`,
-    description: `Любая колонка из 4 карт`,
+    description: `4 > в любом |`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 7,
@@ -72,7 +72,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `allFourDiagonalTiles`,
-    description: `Любая диагональ из 4 карт`,
+    description: `4 > в любой \\ /`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -80,7 +80,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `allFourTwoDiagonalTiles`,
-    description: `Обе диагонали из 4 карт`,
+    description: `4 > \\ + /`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 15,
@@ -89,7 +89,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   // 2, 3 сета
   {
     type: `allFourNumbers`,
-    description: `Цифры '1, 2, 3, 4' любых цветов`,
+    description: `'1, 2, 3, 4' * цвета`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 8,
@@ -98,7 +98,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   // больше всех ниже
   {
     type: `fourNumbersOne`,
-    description: `4 цифры '1' любых цветов`,
+    description: `4 > '1' * цвета`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 10,
@@ -106,7 +106,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourNumbersTwo`,
-    description: `4 цифры '2' любых цветов`,
+    description: `4 > '2' * цвета`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 10,
@@ -114,7 +114,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourNumbersThree`,
-    description: `4 цифры '3' любых цветов`,
+    description: `4 > '3' * цвета`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 10,
@@ -122,7 +122,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourNumbersFour`,
-    description: `4 цифры '4' любых цветов`,
+    description: `4 > '4' * цвета`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 10,
@@ -130,7 +130,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `allFourNumbersOneColor`,
-    description: `Цифры '1, 2, 3, 4' одного цвета`,
+    description: `'1, 2, 3, 4' = цвета`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 15,
@@ -139,7 +139,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   // больше на всех
   {
     type: `fourNumbersOneOneColor`,
-    description: `4 цифры '1' одного цвета`,
+    description: `4 > '1' = цвета`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 10,
@@ -147,7 +147,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourNumbersTwoOneColor`,
-    description: `4 цифры '2' одного цвета`,
+    description: `4 > '2' = цвета`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 10,
@@ -155,7 +155,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourNumbersThreeOneColor`,
-    description: `4 цифры '3' одного цвета`,
+    description: `4 > '3' = цвета`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 10,
@@ -163,7 +163,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourNumbersFourOneColor`,
-    description: `4 цифры '4' одного цвета`,
+    description: `4 > '4' = цвета`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 10,
@@ -172,7 +172,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   // больше все
   {
     type: `fourCardsOneNumber`,
-    description: `4 карты с одинаковым числом`,
+    description: `4 > с = числом`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 10,
@@ -180,7 +180,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fiveCardsFiveColors`,
-    description: `5 карт 5 разных цветов`,
+    description: `5 > 5 разных цвета`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 14,
@@ -189,47 +189,47 @@ export const ObjectiveTiles: objectiveTile[] = [
   // больше всех
   {
     type: `fourCardsOneColor`,
-    description: `4 карты одного цвета`,
+    description: `4 > = цвета`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 8,
     winners: [],
   },
   {
-    type: `fourCardsКрасныйColor`,
-    description: `4 карты красного цвета`,
+    type: `fourCardsRedColor`,
+    description: `4 > красные`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
     winners: [],
   },
   {
-    type: `fourCardsЗеленыйColor`,
-    description: `4 карты зеленого цвета`,
+    type: `fourCardsGreenColor`,
+    description: `4 > зеленые`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
     winners: [],
   },
   {
-    type: `fourCardsСинийColor`,
-    description: `4 карты синего цвета`,
+    type: `fourCardsBlueColor`,
+    description: `4 > синие`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
     winners: [],
   },
   {
-    type: `fourCardsОранжевыйColor`,
-    description: `4 карты оранжевого цвета`,
+    type: `fourCardsOrangeColor`,
+    description: `4 > оранжевые`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
     winners: [],
   },
   {
-    type: `fourCardsЖелтыйColor`,
-    description: `4 карты желтого цвета`,
+    type: `fourCardsYellowColor`,
+    description: `4 > желтые`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -237,48 +237,48 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   // больше всех
   {
-    type: `allFourSybmols`,
-    description: `4 карты с 4 разными символами`,
+    type: `allFourSymbols`,
+    description: `4 > с ≠ символами`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 8,
     winners: [],
   },
   {
-    type: `fourCardsOneSybmols`,
-    description: `4 карты с одним любым символом`,
+    type: `fourCardsOneSymbols`,
+    description: `4 > с = символом`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 8,
     winners: [],
   },
   {
-    type: `fourCardsSybmolКвадрат`,
-    description: `4 карты с символом 'Квадрат'`,
+    type: `fourCardsSymbolSquare`,
+    description: `4 > '□'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
     winners: [],
   },
   {
-    type: `fourCardsSybmolКруг`,
-    description: `4 карты с символом 'Круг'`,
+    type: `fourCardsSymbolCircle`,
+    description: `4 > '○'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
     winners: [],
   },
   {
-    type: `fourCardsSybmolТреугольник`,
-    description: `4 карты с символом 'Треугольник'`,
+    type: `fourCardsSymbolTriangle`,
+    description: `4 > '△'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
     winners: [],
   },
   {
-    type: `fourCardsSybmolМногоугольник`,
-    description: `4 карты с символом 'Многоугольник'`,
+    type: `fourCardsSymbolPolygon`,
+    description: `4 > '⬠'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -287,7 +287,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   // больше всех
   {
     type: `fourNumbersOneFourSymbol`,
-    description: `4 цифры '1' с 4 разными символами`,
+    description: `4 > '1' с ≠ символами`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 8,
@@ -295,7 +295,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourNumbersTwoFourSymbol`,
-    description: `4 цифры '2' с 4 разными символами`,
+    description: `4 > '2' с ≠ символами`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 8,
@@ -303,7 +303,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourNumbersThreeFourSymbol`,
-    description: `4 цифры '3' с 4 разными символами`,
+    description: `4 > '3' с ≠ символами`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 8,
@@ -311,7 +311,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourNumbersFourFourSymbol`,
-    description: `4 цифры '4' с 4 разными символами`,
+    description: `4 > '4' с ≠ символами`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 8,
@@ -319,7 +319,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourNumbersOneOneSymbol`,
-    description: `4 цифры '1' с одинаковым символом`,
+    description: `4 > '1' с = символом`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 8,
@@ -327,7 +327,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourNumbersTwoOneSymbol`,
-    description: `4 цифры '2' с одинаковым символом`,
+    description: `4 > '2' с = символом`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 8,
@@ -335,7 +335,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourNumbersThreeOneSymbol`,
-    description: `4 цифры '3' с одинаковым символом`,
+    description: `4 > '3' с = символом`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 8,
@@ -343,7 +343,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourNumbersFourOneSymbol`,
-    description: `4 цифры '4' с одинаковым символом`,
+    description: `4 > '4' с = символом`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 8,
@@ -351,7 +351,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourCardsOneSymbolSquare`,
-    description: `4 карты '1' с символом 'Квадрат'`,
+    description: `4 > '1' + '□'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -359,7 +359,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourCardsTwoSymbolSquare`,
-    description: `4 карты '2' с символом 'Квадрат'`,
+    description: `4 > '2' + '□'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -367,7 +367,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourCardsThreeSymbolSquare`,
-    description: `4 карты '3' с символом 'Квадрат'`,
+    description: `4 > '3' + '□'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -375,7 +375,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourCardsFourSymbolSquare`,
-    description: `4 карты '4' с символом 'Квадрат'`,
+    description: `4 > '4' + '□'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -383,7 +383,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourCardsOneSymbolCircle`,
-    description: `4 карты '1' с символом 'Круг'`,
+    description: `4 > '1' + '○'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -391,7 +391,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourCardsTwoSymbolCircle`,
-    description: `4 карты '2' с символом 'Круг'`,
+    description: `4 > '2' + '○'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -399,7 +399,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourCardsThreeSymbolCircle`,
-    description: `4 карты '3' с символом 'Круг'`,
+    description: `4 > '3' + '○'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -407,7 +407,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourCardsFourSymbolCircle`,
-    description: `4 карты '4' с символом 'Круг'`,
+    description: `4 > '4' + '○'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -415,7 +415,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourCardsOneSymbolTriangle`,
-    description: `4 карты '1' с символом 'Треугольник'`,
+    description: `4 > '1' + '△'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -423,7 +423,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourCardsTwoSymbolTriangle`,
-    description: `4 карты '2' с символом 'Треугольник'`,
+    description: `4 > '2' + '△'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -431,7 +431,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourCardsThreeSymbolTriangle`,
-    description: `4 карты '3' с символом 'Треугольник'`,
+    description: `4 > '3' + '△'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -439,7 +439,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourCardsFourSymbolTriangle`,
-    description: `4 карты '4' с символом 'Треугольник'`,
+    description: `4 > '4' + '△'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -447,7 +447,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourCardsOneSymbolPolygon`,
-    description: `4 карты '1' с символом 'Многоугольник'`,
+    description: `4 > '1' + '⬠'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -455,7 +455,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourCardsTwoSymbolPolygon`,
-    description: `4 карты '2' с символом 'Многоугольник'`,
+    description: `4 > '2' + '⬠'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -463,7 +463,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourCardsThreeSymbolPolygon`,
-    description: `4 карты '3' с символом 'Многоугольник'`,
+    description: `4 > '3' + '⬠'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -471,7 +471,7 @@ export const ObjectiveTiles: objectiveTile[] = [
   },
   {
     type: `fourCardsFourSymbolPolygon`,
-    description: `4 карты '4' с символом 'Многоугольник'`,
+    description: `4 > '4' + '⬠'`,
     isDone: false,
     personalObjectiveActivated: false,
     score: 9,
@@ -480,7 +480,7 @@ export const ObjectiveTiles: objectiveTile[] = [
 
   // {
   //     type: `all4sameNumbersOneColor`,
-  //     description: `Все 4 одинаковые цифры одного цвета`,
+  //     description: `Все 4 одинаковые = цвета`,
   //     isDone: false,
   //     personalObjectiveActivated: false,
   //     score: 18,
@@ -495,7 +495,7 @@ export const ObjectiveTiles: objectiveTile[] = [
         winners: [],
     }, {
         type: `4symbolsOneColor`,
-        description: `4 символа одного цвета`,
+        description: `4 символа = цвета`,
         isDone: false,
         personalObjectiveActivated: false,
         score: 11,
@@ -503,7 +503,7 @@ export const ObjectiveTiles: objectiveTile[] = [
     },
     {
         type: `1symbolFiveDifferentColors`,
-        description: `1 символ 5 разных цветов`,
+        description: `1 символ 5 разных цвета`,
         isDone: false,
         personalObjectiveActivated: false,
         score: 14,
@@ -511,7 +511,7 @@ export const ObjectiveTiles: objectiveTile[] = [
     },
     {
         type: `4symbolsOneColor`,
-        description: `4 символа одного цвета`,
+        description: `4 символа = цвета`,
         isDone: false,
         personalObjectiveActivated: false,
         score: 11,
@@ -519,7 +519,7 @@ export const ObjectiveTiles: objectiveTile[] = [
     },
     {
         type: `5symbolsFiveDifferentColors`,
-        description: `5 символов 5 разных цветов`,
+        description: `5 символов 5 разных цвета`,
         isDone: false,
         personalObjectiveActivated: false,
         score: 14,

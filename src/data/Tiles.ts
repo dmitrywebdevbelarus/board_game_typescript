@@ -10,13 +10,16 @@
 "minusPenalty" скинуть 2 штрафа /отказ от штрафов?/
 "addObjective" добрать личную цель
 "swapObjective" заменить личную цель
-"swapMarket" свап карты с рынком (без применения способности?) [TODO Сделать с применением способности?]
+"swapMarket" свап карты с рынком (без применения способности) [TODO Сделать с применением способности?]
 "repeatMarketCard" повторить способность карты на рынке (сбросив ее?)
 "repeatBoardCard" повторить способность карты на вашем столе(не сбрасывая)
-"swapRandomDiscard" заменить карту со стола с рандомной [TODO Сделать с применением способности?]
+"swapRandomDiscard" заменить карту со стола с рандомной со сброса [TODO Сделать с применением способности?]
+"swapTopDeck" свап карты с топдеком (без применения способности) [TODO Сделать с применением способности?]
+"repeatTopDeckCard" повторить способность карты с топдека
+"repeatRandomDiscardCard" повторить способность случайной карты со сброса
 
+повторить способность выбранной карты со сброса
 заменить карту со стола с выбранной карты с сброса [TODO Сделать с применением способности?]
-свап карты с топдеком (без применения способности? куда уходит карта со стола?) [TODO Сделать с применением способности?]
 свап плашек(?) /в рамках линии или всего поля/
 */
 
@@ -38,7 +41,7 @@ export const Tiles: tile[] = [
     number: 1,
     symbol: `Многоугольник`,
     basicPoints: 0,
-    instantAbility: `repeatMarketCard`,
+    instantAbility: `repeatRandomDiscardCard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Желтый_Многоугольник_1.jpg`,
@@ -158,7 +161,7 @@ export const Tiles: tile[] = [
     number: 4,
     symbol: `Многоугольник`,
     basicPoints: 0,
-    instantAbility: `thisDirectionMove`,
+    instantAbility: `repeatRandomDiscardCard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Желтый_Многоугольник_4.jpg`,
@@ -168,7 +171,7 @@ export const Tiles: tile[] = [
     number: 4,
     symbol: `Квадрат`,
     basicPoints: 0,
-    instantAbility: `anyPointMove`,
+    instantAbility: `swapTopDeck`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Желтый_Квадрат_4.jpg`,
@@ -189,7 +192,7 @@ export const Tiles: tile[] = [
     number: 1,
     symbol: `Круг`,
     basicPoints: 0,
-    instantAbility: `repeatBoardCard`,
+    instantAbility: `repeatTopDeckCard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Красный_Круг_1.jpg`,
@@ -219,7 +222,7 @@ export const Tiles: tile[] = [
     number: 1,
     symbol: `Треугольник`,
     basicPoints: 0,
-    instantAbility: `diagDirectionMove`,
+    instantAbility: `swapTopDeck`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Красный_Треугольник_1.jpg`,
@@ -249,7 +252,7 @@ export const Tiles: tile[] = [
     number: 2,
     symbol: `Квадрат`,
     basicPoints: 0,
-    instantAbility: `anyPointMove`,
+    instantAbility: `repeatRandomDiscardCard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Красный_Квадрат_2.jpg`,
@@ -400,7 +403,7 @@ export const Tiles: tile[] = [
     number: 2,
     symbol: `Многоугольник`,
     basicPoints: 0,
-    instantAbility: `repeatMarketCard`,
+    instantAbility: `repeatTopDeckCard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Синий_Многоугольник_2.jpg`,
@@ -410,7 +413,7 @@ export const Tiles: tile[] = [
     number: 2,
     symbol: `Квадрат`,
     basicPoints: 0,
-    instantAbility: `addObjective`,
+    instantAbility: `repeatRandomDiscardCard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Синий_Квадрат_2.jpg`,
@@ -500,7 +503,7 @@ export const Tiles: tile[] = [
     number: 4,
     symbol: `Треугольник`,
     basicPoints: 0,
-    instantAbility: `anyPointMove`,
+    instantAbility: `swapTopDeck`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Синий_Треугольник_4.jpg`,
@@ -531,7 +534,7 @@ export const Tiles: tile[] = [
     number: 1,
     symbol: `Квадрат`,
     basicPoints: 0,
-    instantAbility: `diagDirectionMove`,
+    instantAbility: `swapTopDeck`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Зеленый_Квадрат_1.jpg`,
@@ -551,7 +554,7 @@ export const Tiles: tile[] = [
     number: 2,
     symbol: `Круг`,
     basicPoints: 0,
-    instantAbility: `allDirectionMove`,
+    instantAbility: `repeatRandomDiscardCard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Зеленый_Круг_2.jpg`,
@@ -581,7 +584,7 @@ export const Tiles: tile[] = [
     number: 2,
     symbol: `Треугольник`,
     basicPoints: 0,
-    instantAbility: `thisDirectionMove`,
+    instantAbility: `swapTopDeck`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Зеленый_Треугольник_2.jpg`,
@@ -682,7 +685,7 @@ export const Tiles: tile[] = [
     number: 1,
     symbol: `Многоугольник`,
     basicPoints: 0,
-    instantAbility: `repeatBoardCard`,
+    instantAbility: `repeatTopDeckCard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Оранжевый_Многоугольник_1.jpg`,
@@ -762,7 +765,7 @@ export const Tiles: tile[] = [
     number: 3,
     symbol: `Многоугольник`,
     basicPoints: 0,
-    instantAbility: `repeatMarketCard`,
+    instantAbility: `repeatTopDeckCard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Оранжевый_Многоугольник_3.jpg`,
@@ -772,7 +775,7 @@ export const Tiles: tile[] = [
     number: 3,
     symbol: `Квадрат`,
     basicPoints: 0,
-    instantAbility: `swapCardsMove`,
+    instantAbility: `repeatRandomDiscardCard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Оранжевый_Квадрат_3.jpg`,
@@ -802,7 +805,7 @@ export const Tiles: tile[] = [
     number: 4,
     symbol: `Многоугольник`,
     basicPoints: 0,
-    instantAbility: `thisDirectionMove`,
+    instantAbility: `swapTopDeck`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Оранжевый_Многоугольник_4.jpg`,

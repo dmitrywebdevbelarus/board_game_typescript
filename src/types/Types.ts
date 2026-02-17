@@ -15,12 +15,12 @@ export interface MyGameState {
   discardCards: tile[];
   topDeckCounter: number;
   resetCounter: number;
-  topDeckCard: tile;
+  topDeckCard: tile | null;
   objectiveTiles: objectiveTile[];
   actionTiles: { left: actionMoveDirection[]; top: actionMoveDirection[] }[];
   scoringTiles: { left: scoringTiles[]; top: scoringTiles[] }[];
   cells: (tile | null)[][];
-  currentCardId: cardId;
+  currentCardId: cardId | null;
   tiles: tile[];
   market: tile[];
   score: number[];
