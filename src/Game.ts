@@ -11,16 +11,20 @@ import {
   GetRandomDiscardCard,
   GetTopDeckCard,
   MinusPenalty,
+  OpenDiscardCards,
   PersonalObjectiveActivated,
   PlaceTopDeckCard,
   RepeatBoardCard,
+  RepeatChosenDiscardCard,
   RepeatMarketCard,
   RepeatRandomDiscardCard,
   RepeatTopDeckCard,
   ResetMarket,
+  SwapChosenDiscard,
   SwapMarket,
   SwapObjective,
   SwapRandomDiscard,
+  SwapScoringTiles,
   SwapTopDeck,
 } from "./moves/Moves";
 import type { MyGameState } from "./types/Types";
@@ -167,6 +171,26 @@ export const BoardGame: Game<MyGameState> = {
         moves: {
           GetRandomDiscardCard,
           RepeatRandomDiscardCard,
+          DenyAction,
+        },
+      },
+      repeatChosenDiscardCard: {
+        moves: {
+          OpenDiscardCards,
+          RepeatChosenDiscardCard,
+          DenyAction,
+        },
+      },
+      swapChosenDiscard: {
+        moves: {
+          OpenDiscardCards,
+          SwapChosenDiscard,
+          DenyAction,
+        },
+      },
+      swapScoringTiles: {
+        moves: {
+          SwapScoringTiles,
           DenyAction,
         },
       },

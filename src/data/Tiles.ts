@@ -17,10 +17,9 @@
 "swapTopDeck" свап карты с топдеком (без применения способности) [TODO Сделать с применением способности?]
 "repeatTopDeckCard" повторить способность карты с топдека
 "repeatRandomDiscardCard" повторить способность случайной карты со сброса
-
-повторить способность выбранной карты со сброса
-заменить карту со стола с выбранной карты с сброса [TODO Сделать с применением способности?]
-свап плашек(?) /в рамках линии или всего поля/
+"repeatChosenDiscardCard" повторить способность выбранной карты со сброса
+"swapChosenDiscard" заменить карту со стола с выбранной карты с сброса [TODO Сделать с применением способности?]
+"swapScoringTiles" свап плашек(?) /в рамках линии или всего поля/
 */
 
 import type { tile } from "../types/Types";
@@ -31,7 +30,7 @@ export const Tiles: tile[] = [
     number: 1,
     symbol: `Круг`,
     basicPoints: 0,
-    instantAbility: `repeatBoardCard`,
+    instantAbility: `swapScoringTiles`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Желтый_Круг_1.jpg`,
@@ -212,7 +211,7 @@ export const Tiles: tile[] = [
     number: 1,
     symbol: `Квадрат`,
     basicPoints: 0,
-    instantAbility: `additionalMove`,
+    instantAbility: `swapChosenDiscard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Красный_Квадрат_1.jpg`,
@@ -222,7 +221,7 @@ export const Tiles: tile[] = [
     number: 1,
     symbol: `Треугольник`,
     basicPoints: 0,
-    instantAbility: `swapTopDeck`,
+    instantAbility: `swapScoringTiles`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Красный_Треугольник_1.jpg`,
@@ -252,7 +251,7 @@ export const Tiles: tile[] = [
     number: 2,
     symbol: `Квадрат`,
     basicPoints: 0,
-    instantAbility: `repeatRandomDiscardCard`,
+    instantAbility: `swapScoringTiles`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Красный_Квадрат_2.jpg`,
@@ -433,7 +432,7 @@ export const Tiles: tile[] = [
     number: 3,
     symbol: `Круг`,
     basicPoints: 0,
-    instantAbility: `swapRandomDiscard`,
+    instantAbility: `swapChosenDiscard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Синий_Круг_3.jpg`,
@@ -473,7 +472,7 @@ export const Tiles: tile[] = [
     number: 4,
     symbol: `Круг`,
     basicPoints: 0,
-    instantAbility: `repeatMarketCard`,
+    instantAbility: `swapChosenDiscard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Синий_Круг_4.jpg`,
@@ -483,7 +482,7 @@ export const Tiles: tile[] = [
     number: 4,
     symbol: `Многоугольник`,
     basicPoints: 0,
-    instantAbility: `jumpThroughMove`,
+    instantAbility: `swapScoringTiles`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Синий_Многоугольник_4.jpg`,
@@ -584,7 +583,7 @@ export const Tiles: tile[] = [
     number: 2,
     symbol: `Треугольник`,
     basicPoints: 0,
-    instantAbility: `swapTopDeck`,
+    instantAbility: `repeatChosenDiscardCard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Зеленый_Треугольник_2.jpg`,
@@ -654,7 +653,7 @@ export const Tiles: tile[] = [
     number: 4,
     symbol: `Квадрат`,
     basicPoints: 0,
-    instantAbility: `anyPointMove`,
+    instantAbility: `repeatChosenDiscardCard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Зеленый_Квадрат_4.jpg`,
@@ -675,7 +674,7 @@ export const Tiles: tile[] = [
     number: 1,
     symbol: `Круг`,
     basicPoints: 0,
-    instantAbility: `diagDirectionMove`,
+    instantAbility: `swapChosenDiscard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Оранжевый_Круг_1.jpg`,
@@ -715,7 +714,7 @@ export const Tiles: tile[] = [
     number: 2,
     symbol: `Круг`,
     basicPoints: 0,
-    instantAbility: `swapCardsMove`,
+    instantAbility: `repeatChosenDiscardCard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Оранжевый_Круг_2.jpg`,
@@ -775,7 +774,7 @@ export const Tiles: tile[] = [
     number: 3,
     symbol: `Квадрат`,
     basicPoints: 0,
-    instantAbility: `repeatRandomDiscardCard`,
+    instantAbility: `repeatChosenDiscardCard`,
     isEndGameScoringActivated: false,
     endGameScoring: 0,
     url: `/img/Оранжевый_Квадрат_3.jpg`,

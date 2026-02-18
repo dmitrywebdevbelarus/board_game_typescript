@@ -29,6 +29,32 @@ export const SwapRandomDiscard: MoveFn<MyGameState> = (
   CheckIfStartScoringTilesIsDone({ G, ctx, events });
 };
 
+export const SwapChosenDiscard: MoveFn<MyGameState> = (
+  { G, ctx, playerID, events },
+  playerId,
+  cellId,
+  discardId,
+) => {
+  if (Number(playerID) !== Number(playerId)) {
+    return INVALID_MOVE;
+  }
+  if (G.cells[Number(playerID)][cellId] === null) {
+    return INVALID_MOVE;
+  }
+  if (G.discardCards[discardId] === null) {
+    return INVALID_MOVE;
+  }
+  if (G.currentCardId === cellId) {
+    return INVALID_MOVE;
+  }
+  if (G.discardCards.length > 0) {
+    const card = G.cells[Number(playerID)][cellId];
+    G.cells[Number(playerID)][cellId] = G.discardCards.splice(discardId, 1)[0];
+    G.discardCards.push(card!);
+  }
+  CheckIfStartScoringTilesIsDone({ G, ctx, events });
+};
+
 export const SwapTopDeck: MoveFn<MyGameState> = (
   { G, ctx, playerID, events, random },
   playerId,
@@ -530,6 +556,32 @@ export const RepeatRandomDiscardCard: MoveFn<MyGameState> = (
   G.topDeckCard = null;
 };
 
+export const OpenDiscardCards: MoveFn<MyGameState> = (
+  { G, playerID },
+  playerId,
+) => {
+  if (Number(playerID) !== Number(playerId)) {
+    return INVALID_MOVE;
+  }
+  G.openDiscardCards = true;
+};
+
+export const RepeatChosenDiscardCard: MoveFn<MyGameState> = (
+  { G, playerID, events, random },
+  playerId,
+  cellId,
+) => {
+  if (Number(playerID) !== Number(playerId)) {
+    return INVALID_MOVE;
+  }
+  if (G.discardCards[cellId] === null) {
+    return INVALID_MOVE;
+  }
+  UseCardAbility({ events }, G.discardCards[cellId]);
+  G.discardCards = random.Shuffle(G.discardCards);
+  G.openDiscardCards = false;
+};
+
 export const SwapMarket: MoveFn<MyGameState> = (
   { G, ctx, playerID, events },
   playerId,
@@ -664,6 +716,15 @@ export const UseCardAbility = (
       break;
     case `repeatRandomDiscardCard`:
       events.setStage("repeatRandomDiscardCard");
+      break;
+    case `repeatChosenDiscardCard`:
+      events.setStage("repeatChosenDiscardCard");
+      break;
+    case `swapChosenDiscard`:
+      events.setStage("swapChosenDiscard");
+      break;
+    case `swapScoringTiles`:
+      events.setStage("swapScoringTiles");
       break;
     default:
       break;
@@ -1663,5 +1724,16 @@ export const PersonalObjectiveActivated: MoveFn<MyGameState> = (
     events.endTurn();
   } else {
     events.setStage("personalObjectiveActivated");
+  }
+};
+
+export const SwapScoringTiles: MoveFn<MyGameState> = (
+  { G, playerID, events },
+  playerId,
+  firstScoringTile,
+  secondScoringTile,
+) => {
+  if (playerId !== Number(playerID)) {
+    return INVALID_MOVE;
   }
 };

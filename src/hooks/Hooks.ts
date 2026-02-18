@@ -971,6 +971,7 @@ export const OnTurnEnd = ({ G, ctx }: FnContext<MyGameState>) => {
   G.scoringTilesSuccessNumber = 0;
   G.scoringTilesSuccessArray = [];
   G.scoringTilesSuccessBonusNumber = 0;
+  G.openDiscardCards = false;
   if (ctx.turn % ctx.numPlayers === 0) {
     CheckObjectivesIsDone({ G, ctx }, G.objectiveTiles);
   }

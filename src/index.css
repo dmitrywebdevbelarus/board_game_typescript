@@ -55,21 +55,28 @@ table {
 }
 
 .market table,
-.score table {
+.score table,
+.discardOpen table {
   @apply ml-5;
+}
+
+.discardOpen table {
+  @apply mt-5;
 }
 
 .market-cell,
 .objective-cell,
 .market-topDeck-img,
-.personal-objectives-cell {
+.personal-objectives-cell,
+.discard-cell {
   @apply relative border border-black w-25 h-37.5 text-center p-0 leading-tight;
 }
 
 .market-cell img,
 .cell img,
 .market-img,
-.cell-img {
+.cell-img,
+.discard-img {
   @apply w-full h-full object-cover block;
 }
 

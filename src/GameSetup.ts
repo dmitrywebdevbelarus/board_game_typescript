@@ -62,6 +62,7 @@ export const SetupGame: Game[`setup`] = ({ ctx, random }): MyGameState => {
   const scoringTilesSuccessArray: [] = [];
   const actionMoveCard = null;
   const actionMoveDirection = null;
+  const openDiscardCards = false;
   return {
     allObjectiveTiles,
     actionMoveDirection,
@@ -86,5 +87,6 @@ export const SetupGame: Game[`setup`] = ({ ctx, random }): MyGameState => {
     penalty,
     scoringTilesMultiplier,
     penaltyMultiplier,
+    openDiscardCards,
   };
 };

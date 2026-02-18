@@ -14,22 +14,12 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
           <th
             key={`header-${p}-${h}`}
             className={`thead thead-top ${this.props.G.scoringTiles[p][`top`][h][`success`] === true ? `success-true` : `success-false`}`}
-            data-actiontilestopclassesplayer={p}
-            data-actiontilestopclassesid={h}
           >
-            <span
-              className="actionTilesTop"
-              data-actiontilestopplayer={p}
-              data-actiontilestopid={h}
-            >
+            <span className="actionTilesTop">
               {this.props.G.actionTiles[p][`top`][h]}
             </span>
             <hr />
-            <span
-              className="scoringTilesTop"
-              data-scoringtilestopplayer={p}
-              data-scoringtilestopid={h}
-            >
+            <span className="scoringTilesTop">
               {tileTop.success === false ? (
                 <>
                   {tileTop[`numbers`].toString()}
@@ -72,14 +62,10 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
           <th className="thead">
             Игрок {p + 1}
             <hr />
-            Штрафы:{" "}
-            <span className="penalty" data-penaltyid={p}>
-              {this.props.G.penalty[p]}
-            </span>
+            Штрафы: <span className="penalty">{this.props.G.penalty[p]}</span>
             <hr />
             <button
               className="penalty-button"
-              data-penaltybuttonid={p}
               disabled={
                 p === Number(this.props.ctx.currentPlayer)
                   ? this.props.ctx.activePlayers?.[
@@ -181,7 +167,30 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
                                                               ] ===
                                                               `repeatRandomDiscardCard`
                                                             ? false
-                                                            : true
+                                                            : this.props.ctx
+                                                                  .activePlayers?.[
+                                                                  this.props.ctx
+                                                                    .currentPlayer
+                                                                ] ===
+                                                                `repeatChosenDiscardCard`
+                                                              ? false
+                                                              : this.props.ctx
+                                                                    .activePlayers?.[
+                                                                    this.props
+                                                                      .ctx
+                                                                      .currentPlayer
+                                                                  ] ===
+                                                                  `swapChosenDiscard`
+                                                                ? false
+                                                                : this.props.ctx
+                                                                      .activePlayers?.[
+                                                                      this.props
+                                                                        .ctx
+                                                                        .currentPlayer
+                                                                    ] ===
+                                                                    `swapScoringTiles`
+                                                                  ? false
+                                                                  : true
                   : true
               }
               onClick={() =>
@@ -247,7 +256,16 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
                       ] === `repeatTopDeckCard` ||
                       this.props.ctx.activePlayers?.[
                         this.props.ctx.currentPlayer
-                      ] === `repeatRandomDiscardCard`
+                      ] === `repeatRandomDiscardCard` ||
+                      this.props.ctx.activePlayers?.[
+                        this.props.ctx.currentPlayer
+                      ] === `repeatChosenDiscardCard` ||
+                      this.props.ctx.activePlayers?.[
+                        this.props.ctx.currentPlayer
+                      ] === `swapChosenDiscard` ||
+                      this.props.ctx.activePlayers?.[
+                        this.props.ctx.currentPlayer
+                      ] === `swapScoringTiles`
                     ? this.props.moves.DenyAction(p)
                     : undefined
               }
@@ -314,13 +332,21 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
                     ] === `repeatTopDeckCard` ||
                     this.props.ctx.activePlayers?.[
                       this.props.ctx.currentPlayer
-                    ] === `repeatRandomDiscardCard`
+                    ] === `repeatRandomDiscardCard` ||
+                    this.props.ctx.activePlayers?.[
+                      this.props.ctx.currentPlayer
+                    ] === `repeatChosenDiscardCard` ||
+                    this.props.ctx.activePlayers?.[
+                      this.props.ctx.currentPlayer
+                    ] === `swapChosenDiscard` ||
+                    this.props.ctx.activePlayers?.[
+                      this.props.ctx.currentPlayer
+                    ] === `swapChosenDiscard`
                   ? `Отказаться от действия`
                   : `Возьмите карту с рынка`}
             </button>
             <button
               className="minus-penalty-button"
-              data-minuspenaltybuttonid={p}
               hidden={
                 this.props.ctx.activePlayers?.[this.props.ctx.currentPlayer] ===
                 `minusPenalty`
@@ -341,7 +367,16 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
                         ? this.props.G.topDeckCard === null
                           ? false
                           : true
-                        : true
+                        : this.props.ctx.activePlayers?.[
+                              this.props.ctx.currentPlayer
+                            ] === `repeatChosenDiscardCard` ||
+                            this.props.ctx.activePlayers?.[
+                              this.props.ctx.currentPlayer
+                            ] === `swapChosenDiscard`
+                          ? this.props.G.openDiscardCards === false
+                            ? false
+                            : true
+                          : true
               }
               onClick={() =>
                 this.props.ctx.activePlayers?.[this.props.ctx.currentPlayer] ===
@@ -359,7 +394,14 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
                             this.props.ctx.currentPlayer
                           ] === `repeatRandomDiscardCard`
                         ? this.props.moves.GetRandomDiscardCard(p)
-                        : undefined
+                        : this.props.ctx.activePlayers?.[
+                              this.props.ctx.currentPlayer
+                            ] === `repeatChosenDiscardCard` ||
+                            this.props.ctx.activePlayers?.[
+                              this.props.ctx.currentPlayer
+                            ] === `swapChosenDiscard`
+                          ? this.props.moves.OpenDiscardCards(p)
+                          : undefined
               }
             >
               {this.props.ctx.activePlayers?.[this.props.ctx.currentPlayer] ===
@@ -371,12 +413,18 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
                   ? `Взять цель`
                   : this.props.ctx.activePlayers?.[
                         this.props.ctx.currentPlayer
-                      ] === `repeatTopDeckCard`
+                      ] === `repeatTopDeckCard` ||
+                      this.props.ctx.activePlayers?.[
+                        this.props.ctx.currentPlayer
+                      ] === `repeatRandomDiscardCard`
                     ? `Открыть карту`
                     : this.props.ctx.activePlayers?.[
                           this.props.ctx.currentPlayer
-                        ] === `repeatRandomDiscardCard`
-                      ? `Открыть карту`
+                        ] === `repeatChosenDiscardCard` ||
+                        this.props.ctx.activePlayers?.[
+                          this.props.ctx.currentPlayer
+                        ] === `swapChosenDiscard`
+                      ? `Открыть сброс`
                       : ``}
             </button>
           </th>
@@ -468,7 +516,14 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
                                         id - Math.floor(id / 16) * 16
                                         ? false
                                         : true
-                                      : false
+                                      : this.props.ctx.activePlayers?.[
+                                            this.props.ctx.currentPlayer
+                                          ] === `swapChosenDiscard`
+                                        ? this.props.G.currentCardId ===
+                                          id - Math.floor(id / 16) * 16
+                                          ? false
+                                          : true
+                                        : false
                 }
                 data-cellimgid={id}
                 id={`cell${id}`}
@@ -508,7 +563,10 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
                   ] === `jumpThroughMove` ||
                   this.props.ctx.activePlayers?.[
                     this.props.ctx.currentPlayer
-                  ] === `swapMarket`
+                  ] === `swapMarket` ||
+                  this.props.ctx.activePlayers?.[
+                    this.props.ctx.currentPlayer
+                  ] === `swapChosenDiscard`
                     ? (event) => {
                         event.dataTransfer.setData(
                           "text/plain",
@@ -652,6 +710,19 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
                       parseInt(event.currentTarget.dataset.id!),
                       parseInt(draggedElement!.dataset.marketimgid!),
                     );
+                  } else if (
+                    this.props.ctx.activePlayers?.[
+                      this.props.ctx.currentPlayer
+                    ] === `swapChosenDiscard` &&
+                    this.props.G.cells[Math.floor(id / 16)][
+                      id - Math.floor(id / 16) * 16
+                    ]?.isEndGameScoringActivated === false
+                  ) {
+                    this.props.moves.SwapChosenDiscard(
+                      p,
+                      parseInt(event.currentTarget.dataset.id!),
+                      parseInt(draggedElement!.dataset.discardimgid!),
+                    );
                   }
                 }
               }}
@@ -685,22 +756,12 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
           <tr key={`row-left-${p}-${i}`}>
             <th
               className={`thead thead-left ${this.props.G.scoringTiles[p][`left`][i][`success`] === true ? `success-true` : `success-false`}`}
-              data-actiontilesleftclassesplayer={p}
-              data-actiontilesleftclassesid={i}
             >
-              <span
-                className="actionTilesLeft"
-                data-actiontilesleftplayer={p}
-                data-actiontilesleftid={i}
-              >
+              <span className="actionTilesLeft">
                 {this.props.G.actionTiles[p][`left`][i]}
               </span>
               <hr />
-              <span
-                className="scoringTilesLeft"
-                data-scoringtilesleftplayer={p}
-                data-scoringtilesleftid={i}
-              >
+              <span className="scoringTilesLeft">
                 {tileLeft.success === false ? (
                   <>
                     {tileLeft[`numbers`].toString()}
@@ -753,8 +814,6 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
             <td
               key={`personal-objective-${p}-${id}`}
               className={`personal-objectives-cell ${this.props.G.personalObjectiveTiles[p][id]?.isDone === true ? `success-true` : `success-false`} ${this.props.G.personalObjectiveTiles[p][id]?.personalObjectiveActivated === true ? `activated-true` : `activated-false`}`}
-              data-personalobjectivepersonid={p}
-              data-personalobjectiveid={id}
               onClick={() =>
                 this.props.ctx.activePlayers?.[this.props.ctx.currentPlayer] ===
                 `personalObjectiveActivated`
@@ -890,14 +949,80 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
         </td>,
       );
     }
+    const discardCells = [];
+    for (let i = 0; i < this.props.G.discardCards.length; i++) {
+      discardCells.push(
+        <td
+          key={`discard-cell-${i}`}
+          className={`discard-cell`}
+          data-discardid={i}
+          onDragOver={(event) => {
+            event.preventDefault();
+            event.dataTransfer.dropEffect = "move";
+          }}
+          onDrop={(event) => {
+            {
+              event.preventDefault();
+              const dataId = event.dataTransfer.getData("text/plain");
+              const draggedElement = document.getElementById(dataId);
+              if (
+                this.props.ctx.activePlayers?.[this.props.ctx.currentPlayer] ===
+                `swapChosenDiscard`
+              ) {
+                this.props.moves.SwapChosenDiscard(
+                  this.props.ctx.currentPlayer,
+                  parseInt(draggedElement!.dataset.id!),
+                  parseInt(event.currentTarget.dataset.discardid!),
+                );
+              }
+            }
+          }}
+        >
+          <img
+            src={this.props.G.discardCards[i]?.url}
+            id={`discard${i}`}
+            className="discard-img"
+            data-discardimgid={i}
+            draggable={
+              this.props.ctx.activePlayers?.[this.props.ctx.currentPlayer] ===
+              `swapChosenDiscard`
+                ? true
+                : false
+            }
+            onClick={() =>
+              this.props.ctx.activePlayers?.[this.props.ctx.currentPlayer] ===
+              `repeatChosenDiscardCard`
+                ? this.props.moves.RepeatChosenDiscardCard(
+                    this.props.ctx.currentPlayer,
+                    i,
+                  )
+                : undefined
+            }
+            onDragStart={
+              this.props.ctx.activePlayers?.[this.props.ctx.currentPlayer] ===
+              `swapChosenDiscard`
+                ? (event) => {
+                    event.dataTransfer.setData(
+                      "text/plain",
+                      event.currentTarget.id,
+                    );
+                    event.dataTransfer.effectAllowed = "move";
+                  }
+                : undefined
+            }
+          />
+          <div className="card-ability">
+            {this.props.G.discardCards[i].instantAbility}
+          </div>
+        </td>,
+      );
+    }
     const scoreCells = [];
     for (let s = 0; s < this.props.ctx.numPlayers; s++) {
       scoreCells.push(
         <td key={`score-${s}`} className="score-cell">
           Игрок {s + 1}:{" "}
-          <span className="score-number" data-scoreid={s}>
-            {this.props.G.score[s]}
-          </span>
+          <span className="score-number">{this.props.G.score[s]}</span>
         </td>,
       );
     }
@@ -906,10 +1031,7 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
     const objectiveDeckContent = (
       <>
         Целей:
-        <span id="objectivelengthid">
-          {" "}
-          {this.props.G.allObjectiveTiles.length}
-        </span>
+        <span> {this.props.G.allObjectiveTiles.length}</span>
         <hr />
         Сброс: {this.props.G.discardObjectives.length}
       </>
@@ -919,7 +1041,6 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
         <td
           key={`objective-${o}`}
           className={`objective-cell ${this.props.G.objectiveTiles[o].isDone === true ? `success-true` : `success-false`}`}
-          data-objectiveid={o}
         >
           {this.props.G.objectiveTiles[o].description}
           <hr />
@@ -949,7 +1070,6 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
                 ? true
                 : false
             }
-            data-markettopdeckimgid="0"
             id="market-topDeck-img"
             className="market-topDeck-img"
             src={this.props.G.topDeckCard?.url}
@@ -1048,13 +1168,11 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
       mainDeckContent = (
         <>
           Карт:
-          <span id="marketlengthid"> {this.props.G.tiles.length}</span>
+          <span> {this.props.G.tiles.length}</span>
           <hr />
           <span className="topdeck">
             <button
               className="topdeck-button"
-              id="topdeck-0"
-              data-topdeckbuttonid="0"
               disabled={
                 this.props.ctx.activePlayers?.[this.props.ctx.currentPlayer] ===
                 `chooseMarketCard`
@@ -1079,8 +1197,6 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
           <span className="reset">
             <button
               className="reset-button"
-              id={String(penaltyReset)}
-              data-resetbuttonid={this.props.ctx.currentPlayer}
               disabled={
                 this.props.ctx.activePlayers?.[this.props.ctx.currentPlayer] ===
                 `chooseMarketCard`
@@ -1157,6 +1273,24 @@ export class GameBoard extends React.Component<BoardProps<MyGameState>> {
               </table>
             </div>
           </div>
+        </div>
+        <div
+          className="discardOpen"
+          hidden={
+            (this.props.ctx.activePlayers?.[this.props.ctx.currentPlayer] ===
+              `repeatChosenDiscardCard` ||
+              this.props.ctx.activePlayers?.[this.props.ctx.currentPlayer] ===
+                `swapChosenDiscard`) &&
+            this.props.G.openDiscardCards === true
+              ? false
+              : true
+          }
+        >
+          <table>
+            <tbody>
+              <tr>{discardCells}</tr>
+            </tbody>
+          </table>
         </div>
         <div className="tables">{tables}</div>
       </main>

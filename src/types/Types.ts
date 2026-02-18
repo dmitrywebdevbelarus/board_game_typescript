@@ -27,6 +27,7 @@ export interface MyGameState {
   penalty: number[];
   scoringTilesMultiplier: number;
   penaltyMultiplier: number;
+  openDiscardCards: boolean;
 }
 
 export interface scoringTilesSuccess {
